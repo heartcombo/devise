@@ -322,6 +322,13 @@ class RegistrationTest < Devise::IntegrationTest
     assert_includes response.body, '{"errors":{'
   end
 
+  test 'a user edit information in JSON format should return not acceptable' do
+    sign_in_as_user
+    assert_raise ActionController::UnknownFormat do
+      get edit_user_registration_path(format: 'json')
+    end
+  end
+
   test 'a user update information with valid data in JSON format should return valid response' do
     user = sign_in_as_user
     put user_registration_path(format: 'json'), params: { user: { current_password: '12345678', email: 'user.new@test.com' } }

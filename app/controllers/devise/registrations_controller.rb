@@ -37,7 +37,6 @@ class Devise::RegistrationsController < DeviseController
 
   # GET /resource/edit
   def edit
-    render :edit
   end
 
   # PUT /resource

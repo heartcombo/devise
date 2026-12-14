@@ -1,3 +1,8 @@
+### Unreleased
+
+* bug fixes
+  * Return `406 Not Acceptable` instead of raising a missing template error (`500`) when requesting the registration edit page in a non-navigational format such as JSON.
+
 ### 5.0.4 - 2026-05-08
 
 * security fixes

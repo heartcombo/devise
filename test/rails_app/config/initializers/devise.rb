@@ -75,6 +75,10 @@ Devise.setup do |config|
   # using other encryptors, it sets how many times you want the password re-encrypted.
   config.stretches = Rails.env.test? ? 1 : 10
 
+  # When true, the after_database_authentication callback is not called for
+  # accounts that cannot sign in (active_for_authentication? is false). False by default.
+  # config.skip_after_database_authentication_for_inactive_accounts = false
+
   # ==> Configuration for :confirmable
   # The time you want to give your user to confirm their account. During this time
   # they will be able to access your application without confirming. Default is nil.

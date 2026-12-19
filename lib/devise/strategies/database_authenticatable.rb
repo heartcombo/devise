@@ -12,7 +12,11 @@ module Devise
 
         if validate(resource){ hashed = true; resource.valid_password?(password) }
           remember_me(resource)
-          resource.after_database_authentication
+          # active_for_authentication? is enforced by a Warden after_set_user hook, which runs
+          # after this strategy. Opt-in: skip the callback for accounts that cannot sign in.
+          unless Devise.skip_after_database_authentication_for_inactive_accounts && !resource.active_for_authentication?
+            resource.after_database_authentication
+          end
           success!(resource)
         end
 

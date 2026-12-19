@@ -128,6 +128,11 @@ Devise.setup do |config|
   # Set up a pepper to generate the hashed password.
   # config.pepper = '<%= SecureRandom.hex(64) %>'
 
+  # When true, the after_database_authentication callback is not called for
+  # accounts that cannot sign in (active_for_authentication? is false). Leave it
+  # false to keep the previous behaviour of calling the callback on every match.
+  # config.skip_after_database_authentication_for_inactive_accounts = false
+
   # Send a notification to the original email when the user's email is changed.
   # config.send_email_changed_notification = false
 

@@ -300,6 +300,12 @@ module Devise
   mattr_accessor :paranoid
   @@paranoid = false
 
+  # When true, the after_database_authentication callback is not called for accounts
+  # that are not active (active_for_authentication? returns false). Defaults to false
+  # to preserve the behaviour of previous releases.
+  mattr_accessor :skip_after_database_authentication_for_inactive_accounts
+  @@skip_after_database_authentication_for_inactive_accounts = false
+
   # When true, warn user if they just used next-to-last attempt of authentication
   mattr_accessor :last_attempt_warning
   @@last_attempt_warning = true

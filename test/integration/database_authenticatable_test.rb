@@ -107,4 +107,37 @@ class DatabaseAuthenticationTest < Devise::IntegrationTest
       fill_in 'email', with: 'foo@bar.com'
     end
   end
+
+  test 'does not call after_database_authentication for a locked account when the option is enabled' do
+    admin = create_admin
+    admin.lock_access!
+
+    Admin.expects(:find_for_database_authentication).returns admin
+    admin.expects(:after_database_authentication).never
+
+    swap Devise, skip_after_database_authentication_for_inactive_accounts: true do
+      sign_in_as_admin
+    end
+  end
+
+  test 'does not call after_database_authentication for an unconfirmed account when the option is enabled' do
+    user = create_user(confirm: false)
+
+    User.expects(:find_for_database_authentication).returns user
+    user.expects(:after_database_authentication).never
+
+    swap Devise, skip_after_database_authentication_for_inactive_accounts: true do
+      sign_in_as_user(confirm: false)
+    end
+  end
+
+  test 'still calls after_database_authentication for an inactive account by default' do
+    admin = create_admin
+    admin.lock_access!
+
+    Admin.expects(:find_for_database_authentication).returns admin
+    admin.expects(:after_database_authentication).once
+
+    sign_in_as_admin
+  end
 end

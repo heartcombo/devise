@@ -574,4 +574,36 @@ class ReconfirmableTest < ActiveSupport::TestCase
       end
     end
   end
+
+  test 'should not notify previous email when setting email for the first time from nil' do
+    swap Devise, send_email_changed_notification: true do
+      admin = create_admin(email: nil)
+
+      assert_email_sent 'new-email@example.com' do
+        assert admin.update(email: 'new-email@example.com')
+      end
+      assert_equal 'Confirmation instructions', ActionMailer::Base.deliveries.last.subject
+
+      assert_email_not_sent do
+        assert admin.confirm
+      end
+      assert_equal 'new-email@example.com', admin.email
+    end
+  end
+
+  test 'should not notify previous email when setting email for the first time from blank' do
+    swap Devise, send_email_changed_notification: true do
+      admin = create_admin(email: '')
+
+      assert_email_sent 'new-email@example.com' do
+        assert admin.update(email: 'new-email@example.com')
+      end
+      assert_equal 'Confirmation instructions', ActionMailer::Base.deliveries.last.subject
+
+      assert_email_not_sent do
+        assert admin.confirm
+      end
+      assert_equal 'new-email@example.com', admin.email
+    end
+  end
 end

@@ -256,6 +256,41 @@ class DatabaseAuthenticatableTest < ActiveSupport::TestCase
     end
   end
 
+  test 'should not notify previous email when setting email from blank when configured' do
+    swap Devise, send_email_changed_notification: true do
+      user = new_user(email: '')
+      assert user.save(validate: false)
+
+      assert_email_not_sent do
+        assert user.update(email: 'new-email@example.com')
+      end
+    end
+  end
+
+  test 'should not notify previous email when setting email from nil when configured' do
+    swap Devise, send_email_changed_notification: true do
+      swap Admin, reconfirmable: false do
+        admin = create_admin(email: nil)
+
+        assert_email_not_sent do
+          assert admin.update(email: 'new-email@example.com')
+        end
+      end
+    end
+  end
+
+  test 'should notify previous email when clearing email when configured' do
+    swap Devise, send_email_changed_notification: true do
+      user = create_user
+      original_email = user.email
+
+      assert_email_sent original_email do
+        user.email = ''
+        assert user.save(validate: false)
+      end
+    end
+  end
+
   test 'should notify email on password change when configured' do
     swap Devise, send_password_change_notification: true do
       user = create_user

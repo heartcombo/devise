@@ -181,7 +181,10 @@ module Devise
       end
 
       def send_email_changed_notification?
-        self.class.send_email_changed_notification && devise_saved_change_to_email? && !@skip_email_changed_notification
+        self.class.send_email_changed_notification &&
+          devise_saved_change_to_email? &&
+          devise_email_before_last_save.present? &&
+          !@skip_email_changed_notification
       end
 
       def send_password_change_notification?

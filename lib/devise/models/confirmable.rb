@@ -291,7 +291,9 @@ module Devise
         # requests the email change, instead of when the change is confirmed.
         def send_email_changed_notification?
           if self.class.reconfirmable
-            self.class.send_email_changed_notification && reconfirmation_required?
+            self.class.send_email_changed_notification &&
+              reconfirmation_required? &&
+              devise_email_before_last_save.present?
           else
             super
           end
